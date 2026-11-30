@@ -1,0 +1,104 @@
+<resources>
+    <string name="activity_detail_distance">Дистанция</string>
+    <string name="activity_detail_duration">Длительность</string>
+    <string name="activity_detail_moving">В движении</string>
+    <string name="activity_detail_avg_speed">Средняя скорость</string>
+    <string name="activity_detail_max_speed">Макс. скорость</string>
+    <string name="activity_detail_elevation">Набор высоты</string>
+    <string name="activity_detail_steps">Шаги</string>
+    <plurals name="activity_detail_steps_count">
+        <item quantity="one">%1$d шаг</item>
+        <item quantity="few">%1$d шага</item>
+        <item quantity="many">%1$d шагов</item>
+        <item quantity="other">%1$d шага</item>
+    </plurals>
+    <string name="activity_detail_pace_chart">Темп по дистанции</string>
+    <string name="activity_detail_avg_pace">Средний темп</string>
+    <string name="activity_detail_best_pace">Лучший темп</string>
+    <string name="activity_detail_value_unavailable">—</string>
+
+    <string name="activity_detail_lens_kinds">Виды</string>
+    <string name="activity_detail_kinds">По видам движения</string>
+    <string name="activity_detail_segments">Участки</string>
+    <string name="activity_detail_segment_manual">изменён</string>
+    <string name="activity_detail_segment_kind_title">Вид движения</string>
+    <string name="activity_detail_segment_kind_body">Трек и статистика пересчитаются с порогами нового вида</string>
+    <string name="activity_detail_segment_recalculating">Пересчитываем…</string>
+    <string name="activity_detail_lens_route">Маршрут</string>
+    <string name="activity_detail_lens_pace">Темп</string>
+    <string name="activity_detail_lens_speed">Скорость</string>
+    <string name="activity_detail_lens_elevation">Высота</string>
+    <string name="activity_detail_lens_stops">Остановки</string>
+    <string name="activity_detail_legend_auto_stop">Автоматическая остановка</string>
+    <string name="activity_detail_legend_manual_pause">Ручная пауза</string>
+
+    <string name="activity_detail_speed_chart">Скорость по дистанции</string>
+    <string name="activity_detail_elevation_chart">Профиль высоты</string>
+    <string name="activity_detail_chart_average">Средн. %1$s</string>
+
+    <string name="activity_detail_selection_time">Время</string>
+    <string name="activity_detail_selection_pace">Темп</string>
+    <string name="activity_detail_selection_speed">Скорость</string>
+    <string name="activity_detail_selection_altitude">Высота</string>
+    <string name="activity_detail_selection_paused">На паузе</string>
+    <string name="activity_detail_selection_stopped">Остановка</string>
+    <string name="activity_detail_selection_clear">Снять выделение</string>
+
+    <string name="activity_detail_splits">Сплиты</string>
+    <string name="activity_detail_splits_number">Сплит</string>
+    <string name="activity_detail_splits_pace">Темп</string>
+    <string name="activity_detail_splits_speed">Скорость</string>
+    <string name="activity_detail_splits_time">Время</string>
+    <string name="activity_detail_splits_elevation">Высота</string>
+
+    <string name="activity_detail_stops">Движение и остановки</string>
+    <string name="activity_detail_stops_moving_share">В движении</string>
+    <string name="activity_detail_stops_total">Остановки</string>
+    <string name="activity_detail_stops_count">Количество</string>
+    <string name="activity_detail_stops_longest">Самая долгая</string>
+
+    <string name="activity_detail_elevation_gain">Набор</string>
+    <string name="activity_detail_elevation_loss">Сброс</string>
+    <string name="activity_detail_elevation_range">Диапазон</string>
+    <string name="activity_detail_elevation_range_value">%1$s \u2013 %2$s</string>
+
+    <string name="activity_detail_edit_track">Изменить трек</string>
+    <string name="activity_detail_toggle_sheet">Свернуть или развернуть статистику</string>
+    <string name="activity_detail_share">Поделиться файлом трека</string>
+    <string name="activity_detail_export">Экспортировать файл трека</string>
+    <string name="activity_detail_export_done">Файл трека сохранён</string>
+    <string name="activity_detail_no_logs">По этой активности логов нет</string>
+    <string name="activity_detail_log_archive_failed">Не удалось подготовить архив диагностики</string>
+
+    <string name="track_file_export_title">Экспорт трека</string>
+    <string name="track_file_share_title">Поделиться треком</string>
+    <string name="track_file_format_prompt">Выберите формат файла.</string>
+    <string name="track_file_cancel">Отмена</string>
+    <string name="track_file_error_empty">В этой активности нет точек для записи.</string>
+    <string name="track_file_error_document">Не удалось открыть выбранный файл.</string>
+    <string name="track_file_error_generic">Не удалось выполнить операцию с файлом трека.</string>
+    <string name="activity_detail_delete_dialog_title">Удалить активность?</string>
+    <string name="activity_detail_delete_dialog_body">Это действие нельзя отменить.</string>
+    <string name="activity_detail_delete_dialog_cancel">Отмена</string>
+    <string name="activity_detail_delete_dialog_confirm">Удалить</string>
+
+    <string name="track_correction_title">Изменить трек</string>
+    <string name="track_correction_mode_delete">Удаление точек</string>
+    <string name="track_correction_mode_trim">Обрезка</string>
+    <string name="track_correction_trim_hint">Потяните за края, чтобы обрезать начало или конец трека</string>
+    <string name="track_correction_trim_unavailable">Недостаточно точек для обрезки</string>
+    <string name="track_correction_legend_point">Точка трека</string>
+    <string name="track_correction_legend_outlier">Помечена (возможная ошибка GPS)</string>
+    <string name="track_correction_delete_point">Удалить точку</string>
+    <string name="track_correction_undo">Отменить</string>
+    <string name="track_correction_reset">Сбросить</string>
+    <string name="track_correction_original">Исходно</string>
+    <string name="track_correction_current">Сейчас</string>
+    <string name="track_correction_removed">Удалено</string>
+    <string name="track_correction_save">Сохранить изменения</string>
+    <string name="track_correction_saved_snackbar">Трек обновлён</string>
+    <string name="activity_detail_redecode_not_auto">Пересчитать участки можно только у записи в авторежиме</string>
+    <string name="activity_detail_redecode_no_evidence">У записи нет ни одной улики вида движения — разметка не изменена</string>
+    <string name="activity_detail_redecode_speed_only">У записи нет дорожки шагов, а распознавание выключено: по одной скорости вид не определить — разметка не изменена</string>
+    <string name="activity_detail_redecode_failed">Не удалось пересчитать участки</string>
+</resources>

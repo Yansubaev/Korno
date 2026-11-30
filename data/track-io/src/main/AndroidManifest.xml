@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Выгрузка сотни активностей и импорт большого выбора файлов переживают уход из
+        приложения, поэтому такие работы переводятся в foreground: иначе система вправе
+        усыпить процесс на середине папки.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <application>
+        <!--
+            Файл для «Поделиться» пишется во внутренний кэш, а наружу отдаётся только
+            через FileProvider: так стороннее приложение получает доступ ровно к одному
+            файлу и только на время обработки интента.
+        -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.trackfiles"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/korno_track_file_paths" />
+        </provider>
+
+        <!--
+            Начиная с Android 14 у foreground-сервиса обязан быть объявлен тип. Сервис
+            свой у WorkManager, поэтому тип дописывается к его записи в манифесте.
+        -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="dataSync"
+            tools:node="merge" />
+    </application>
+
+</manifest>

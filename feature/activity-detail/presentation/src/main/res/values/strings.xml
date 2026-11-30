@@ -1,0 +1,102 @@
+<resources>
+    <string name="activity_detail_distance">Distance</string>
+    <string name="activity_detail_duration">Duration</string>
+    <string name="activity_detail_moving">Moving</string>
+    <string name="activity_detail_avg_speed">Avg speed</string>
+    <string name="activity_detail_max_speed">Max speed</string>
+    <string name="activity_detail_elevation">Elevation gain</string>
+    <string name="activity_detail_steps">Steps</string>
+    <plurals name="activity_detail_steps_count">
+        <item quantity="one">%1$d step</item>
+        <item quantity="other">%1$d steps</item>
+    </plurals>
+    <string name="activity_detail_pace_chart">Pace over distance</string>
+    <string name="activity_detail_avg_pace">Avg pace</string>
+    <string name="activity_detail_best_pace">Best pace</string>
+    <string name="activity_detail_value_unavailable">—</string>
+
+    <string name="activity_detail_lens_kinds">Kinds</string>
+    <string name="activity_detail_kinds">By kind of movement</string>
+    <string name="activity_detail_segments">Segments</string>
+    <string name="activity_detail_segment_manual">edited</string>
+    <string name="activity_detail_segment_kind_title">Kind of movement</string>
+    <string name="activity_detail_segment_kind_body">The track and statistics will be recalculated with the thresholds of the new kind</string>
+    <string name="activity_detail_segment_recalculating">Recalculating…</string>
+    <string name="activity_detail_lens_route">Route</string>
+    <string name="activity_detail_lens_pace">Pace</string>
+    <string name="activity_detail_lens_speed">Speed</string>
+    <string name="activity_detail_lens_elevation">Elevation</string>
+    <string name="activity_detail_lens_stops">Stops</string>
+    <string name="activity_detail_legend_auto_stop">Automatic stop</string>
+    <string name="activity_detail_legend_manual_pause">Manual pause</string>
+
+    <string name="activity_detail_speed_chart">Speed over distance</string>
+    <string name="activity_detail_elevation_chart">Elevation profile</string>
+    <string name="activity_detail_chart_average">Avg %1$s</string>
+
+    <string name="activity_detail_selection_time">Time</string>
+    <string name="activity_detail_selection_pace">Pace</string>
+    <string name="activity_detail_selection_speed">Speed</string>
+    <string name="activity_detail_selection_altitude">Altitude</string>
+    <string name="activity_detail_selection_paused">Paused</string>
+    <string name="activity_detail_selection_stopped">Stopped</string>
+    <string name="activity_detail_selection_clear">Clear selection</string>
+
+    <string name="activity_detail_splits">Splits</string>
+    <string name="activity_detail_splits_number">Split</string>
+    <string name="activity_detail_splits_pace">Pace</string>
+    <string name="activity_detail_splits_speed">Speed</string>
+    <string name="activity_detail_splits_time">Time</string>
+    <string name="activity_detail_splits_elevation">Elev.</string>
+
+    <string name="activity_detail_stops">Moving and stops</string>
+    <string name="activity_detail_stops_moving_share">Moving</string>
+    <string name="activity_detail_stops_total">Stopped</string>
+    <string name="activity_detail_stops_count">Stops</string>
+    <string name="activity_detail_stops_longest">Longest</string>
+
+    <string name="activity_detail_elevation_gain">Ascent</string>
+    <string name="activity_detail_elevation_loss">Descent</string>
+    <string name="activity_detail_elevation_range">Range</string>
+    <string name="activity_detail_elevation_range_value">%1$s \u2013 %2$s</string>
+
+    <string name="activity_detail_edit_track">Edit track</string>
+    <string name="activity_detail_toggle_sheet">Expand or collapse stats</string>
+    <string name="activity_detail_share">Share track file</string>
+    <string name="activity_detail_export">Export track file</string>
+    <string name="activity_detail_export_done">Track file saved</string>
+    <string name="activity_detail_no_logs">This activity has no diagnostic logs</string>
+    <string name="activity_detail_log_archive_failed">Could not prepare the diagnostic archive</string>
+
+    <string name="track_file_export_title">Export track</string>
+    <string name="track_file_share_title">Share track</string>
+    <string name="track_file_format_prompt">Choose a file format.</string>
+    <string name="track_file_cancel">Cancel</string>
+    <string name="track_file_error_empty">This activity has no track points to write.</string>
+    <string name="track_file_error_document">Could not open the selected file.</string>
+    <string name="track_file_error_generic">Track file operation failed.</string>
+    <string name="activity_detail_delete_dialog_title">Delete activity?</string>
+    <string name="activity_detail_delete_dialog_body">This action cannot be undone.</string>
+    <string name="activity_detail_delete_dialog_cancel">Cancel</string>
+    <string name="activity_detail_delete_dialog_confirm">Delete</string>
+
+    <string name="track_correction_title">Edit track</string>
+    <string name="track_correction_mode_delete">Delete points</string>
+    <string name="track_correction_mode_trim">Trim</string>
+    <string name="track_correction_trim_hint">Drag the ends to trim the start or end of the track</string>
+    <string name="track_correction_trim_unavailable">Not enough points left to trim</string>
+    <string name="track_correction_legend_point">Track point</string>
+    <string name="track_correction_legend_outlier">Flagged (possible GPS error)</string>
+    <string name="track_correction_delete_point">Delete point</string>
+    <string name="track_correction_undo">Undo</string>
+    <string name="track_correction_reset">Reset</string>
+    <string name="track_correction_original">Original</string>
+    <string name="track_correction_current">Current</string>
+    <string name="track_correction_removed">Removed</string>
+    <string name="track_correction_save">Save changes</string>
+    <string name="track_correction_saved_snackbar">Track updated</string>
+    <string name="activity_detail_redecode_not_auto">Segments can only be recomputed for an auto-mode recording</string>
+    <string name="activity_detail_redecode_no_evidence">This recording has no evidence of how it moved — segments left unchanged</string>
+    <string name="activity_detail_redecode_speed_only">This recording has no step track, and recognition is ignored: speed alone cannot tell the kind — segments left unchanged</string>
+    <string name="activity_detail_redecode_failed">Could not recompute the segments</string>
+</resources>

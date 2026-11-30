@@ -7,9 +7,24 @@
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/misc.xml
+/.idea/deviceManager.xml
 .DS_Store
-/build
+**/build/
 /captures
+korno-diagnostics-*.zip
+korno-activity-*.zip
 .externalNativeBuild
 .cxx
 local.properties
+diagnostics
+
+# служебные данные Kotlin Gradle plugin (маркеры сессий, отчёты об ошибках)
+.kotlin/
+
+# graphify knowledge graph (derived, rebuild with /graphify)
+graphify-out/
+
+# кэш байткода Python (tools/klog)
+__pycache__/
