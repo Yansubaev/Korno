@@ -1,4 +1,4 @@
-// ПРОТОТИП, на выброс: SwiftUI только рисует State общей ViewModel и шлёт ей Action.
+// ПРОТОТИП, на выброс: нативная Swift-ViewModel поверх общих use case'ов через SKIE (Korno#30).
 import MapLibre
 // Swift 6: классы Kotlin не Sendable, без @preconcurrency deinit со списком подписок не компилируется.
 @preconcurrency import Shared
@@ -11,68 +11,67 @@ struct KornoProtoApp: App {
     }
 }
 
-/// Весь «клей» между Kotlin и SwiftUI: подписка на State/Event и проброс Action.
-@MainActor
-final class ActivityListStore: ObservableObject {
-    let vm = ProtoGraph.shared.activityList
-    // Без SKIE: StateFlow<T>.value приходит как Any?, дефолтные аргументы Kotlin в Swift не видны.
-    @Published var state: ActivityListState
-    @Published var message: String?
-    @Published var openId: Int64?
-    private var subs: [Subscription] = []
+/// Нативная ViewModel (решение «Общая ViewModel на SwiftUI»): склеивает общие use case'ы через SKIE.
+@MainActor @Observable
+final class ActivityListModel {
+    private let useCases = ProtoGraph.shared.activityUseCases
+    let legacyVm = ProtoGraph.shared.activityList // только для карты на экране деталей
+    var items: [ActivityItemUi] = []
+    var query = ""
+    var launchCount: Int32 = 0
+    var message: String?
+    var openId: Int64?
 
-    init() {
-        state = vm.state.value as! ActivityListState
-        subs.append(vm.watchState { [weak self] in self?.state = $0 })
-        subs.append(vm.watchEvents { [weak self] event in
-            switch event {
-            case let e as ActivityListEventMessage: self?.message = e.text
-            case let e as ActivityListEventOpenDetail: self?.openId = e.id
-            default: break // без SKIE switch по sealed не исчерпывающий
-            }
-        })
+    /// SKIE: Flow → AsyncSequence; задача перезапускается при смене query (.task(id:)).
+    func observe() async {
+        for await list in useCases.observe(query: query) { items = list }
     }
 
-    deinit { subs.forEach { $0.close() } }
+    /// SKIE: suspend → async throws; sealed → исчерпывающий switch через onEnum(of:).
+    func add() async {
+        do {
+            switch onEnum(of: try await useCases.addDemo()) {
+            case .added(let r): message = "Добавлена активность #\(r.id)"
+            case .rejected(let r): message = "Отклонено: \(r.reason)"
+            }
+        } catch { message = "Ошибка: \(error)" }
+    }
 
-    func send(_ action: ActivityListAction) { vm.onAction(action: action) }
+    func delete(_ id: Int64) async { try? await useCases.delete(id: id) }
+
+    func loadLaunches() async { launchCount = (try? await useCases.launchCount())?.int32Value ?? -1 }
 }
 
 struct ActivityListScreen: View {
-    @StateObject private var store = ActivityListStore()
+    @State private var model = ActivityListModel()
 
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    Text("Запусков: \(store.state.launchCount)").font(.headline)
-                    Text(store.state.databasePath).font(.caption2).foregroundStyle(.secondary)
-                }
-                ForEach(store.state.items, id: \.id) { item in
-                    Button { store.send(ActivityListActionOpen(id: item.id)) } label: {
+                Section { Text("Запусков: \(model.launchCount) · SKIE").font(.headline) }
+                ForEach(model.items, id: \.id) { item in
+                    Button { model.openId = item.id } label: {
                         VStack(alignment: .leading) {
                             Text(item.title).font(.body)
                             Text("\(item.kind) · \(item.distance) · \(item.duration)")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
-                    .swipeActions { Button("Удалить", role: .destructive) { store.send(ActivityListActionDelete(id: item.id)) } }
+                    .swipeActions { Button("Удалить", role: .destructive) { Task { await model.delete(item.id) } } }
                 }
             }
-            .overlay { if store.state.isLoading { ProgressView() } }
-            .searchable(text: Binding(
-                get: { store.state.query },
-                set: { store.send(ActivityListActionQueryChanged(query: $0)) }
-            ))
+            .searchable(text: $model.query)
+            .task(id: model.query) { await model.observe() }
+            .task { await model.loadLaunches() }
             .navigationTitle("Активности")
-            .toolbar { Button("Добавить") { store.send(ActivityListActionAddDemo.shared) } }
+            .toolbar { Button("Добавить") { Task { await model.add() } } }
             .navigationDestination(item: Binding(
-                get: { store.openId.map(DetailId.init) },
-                set: { store.openId = $0?.id }
-            )) { ActivityDetailScreen(vm: store.vm, id: $0.id) }
-            .alert(store.message ?? "", isPresented: Binding(
-                get: { store.message != nil },
-                set: { if !$0 { store.message = nil } }
+                get: { model.openId.map(DetailId.init) },
+                set: { model.openId = $0?.id }
+            )) { ActivityDetailScreen(vm: model.legacyVm, id: $0.id) }
+            .alert(model.message ?? "", isPresented: Binding(
+                get: { model.message != nil },
+                set: { if !$0 { model.message = nil } }
             )) {}
         }
     }

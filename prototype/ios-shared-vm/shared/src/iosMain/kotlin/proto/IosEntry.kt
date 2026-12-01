@@ -49,5 +49,6 @@ object ProtoGraph {
     }
 
     val activityList: ActivityListViewModel by lazy { ActivityListViewModel(database.activityDao(), path) }
+    val activityUseCases: ActivityUseCases by lazy { ActivityUseCases(database.activityDao()) }
 }
 

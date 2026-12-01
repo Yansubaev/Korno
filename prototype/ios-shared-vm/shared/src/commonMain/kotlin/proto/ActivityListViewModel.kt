@@ -93,7 +93,7 @@ class ActivityListViewModel(
         .map { p -> p.split(",").let { LatLon(it[0].toDouble(), it[1].toDouble()) } }
 }
 
-private fun ActivityEntity.toUi() = ActivityItemUi(
+internal fun ActivityEntity.toUi() = ActivityItemUi(
     id = id,
     title = title,
     kind = kind,
@@ -101,7 +101,7 @@ private fun ActivityEntity.toUi() = ActivityItemUi(
     duration = "${durationMillis / 60_000} мин",
 )
 
-private fun demoActivity(): ActivityEntity {
+internal fun demoActivity(): ActivityEntity {
     val now = Clock.System.now().toEpochMilliseconds()
     val kinds = listOf("Бег", "Ходьба", "Велосипед")
     val n = (now / 1000 % 1000).toInt()
