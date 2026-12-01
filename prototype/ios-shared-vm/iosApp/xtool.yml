@@ -1,0 +1,4 @@
+version: 1
+bundleID: com.ians.korno.proto
+product: KornoProto
+infoPath: Info.plist
