@@ -1,0 +1,6 @@
+version: 1
+# Тот же bundle ID, что у прототипа «Общая ViewModel на SwiftUI»: стенд встаёт на его место
+# и не занимает новый слот из трёх, которые даёт бесплатный профиль.
+bundleID: com.ians.korno.proto
+product: MotionBg
+infoPath: Info.plist
